@@ -1,0 +1,96 @@
+<Window x:Class="MirrorSync.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Width="620" SizeToContent="Height" MinWidth="560" MaxHeight="720"
+        ResizeMode="NoResize" Background="#F5F6FA"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="BrowseBtn" TargetType="Button">
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E4EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="18,14,18,14">
+
+        <GroupBox Header="①  同步路径">
+            <StackPanel>
+                <TextBlock Text="A 盘（源目录）：" Style="{StaticResource FieldLabel}"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="浏览..." Style="{StaticResource BrowseBtn}" Click="BrowseA_Click"/>
+                    <TextBox x:Name="TxtPathA" Padding="6,4" FontSize="12"/>
+                </DockPanel>
+                <TextBlock Text="B 盘（备份目录）：" Style="{StaticResource FieldLabel}" Margin="0,10,0,4"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="浏览..." Style="{StaticResource BrowseBtn}" Click="BrowseB_Click"/>
+                    <TextBox x:Name="TxtPathB" Padding="6,4" FontSize="12"/>
+                </DockPanel>
+                <TextBlock Text="可使用盘符根目录（如 D:\）或任意文件夹；两侧结构将镜像同步。" Foreground="#999" FontSize="11" Margin="0,8,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="②  策略">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="删除策略:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CboDeletePolicy" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" Padding="4,3"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="冲突策略:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CboConflictPolicy" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" Padding="4,3"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="校验方式:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CboVerifyMode" Grid.Row="2" Grid.Column="1" Padding="4,3"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="③  过滤规则">
+            <StackPanel>
+                <TextBlock Text="排除的扩展名（逗号分隔，如 .tmp,.bak）：" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="TxtExcludeExt" Padding="6,4" FontSize="12" Margin="0,0,0,10"/>
+                <TextBlock Text="排除的文件夹名（逗号分隔，如 $RECYCLE.BIN）：" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="TxtExcludeFolders" Padding="6,4" FontSize="12" Margin="0,0,0,10"/>
+                <CheckBox x:Name="ChkExcludeHidden" Content="排除隐藏文件" Margin="0,0,0,4"/>
+                <CheckBox x:Name="ChkExcludeSystem" Content="排除系统文件" Margin="0,0,0,4"/>
+                <CheckBox x:Name="ChkExcludeTemp" Content="排除临时文件（Thumbs.db、~$、*.tmp 等）"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="④  其他">
+            <StackPanel>
+                <CheckBox x:Name="ChkWatchEnabled" Content="启用实时监控" Margin="0,0,0,4"/>
+                <CheckBox x:Name="ChkAutoStart" Content="开机自启（写入注册表 HKCU Run）" Margin="0,0,0,4"/>
+                <CheckBox x:Name="ChkMinimizeToTray" Content="关闭窗口时最小化到托盘"/>
+            </StackPanel>
+        </GroupBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
+            <Button Content="保存" Click="Save_Click" Padding="22,7" IsDefault="True" Margin="0,0,10,0"
+                    FontWeight="SemiBold" Background="#2D6CDF" Foreground="White" BorderBrush="#2D6CDF" Cursor="Hand"/>
+            <Button Content="取消" Click="Cancel_Click" Padding="22,7" IsCancel="True" Cursor="Hand"/>
+        </StackPanel>
+    </StackPanel>
+    </ScrollViewer>
+</Window>

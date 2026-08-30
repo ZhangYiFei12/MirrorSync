@@ -1,0 +1,25 @@
+# ===== 构建产物 =====
+bin/
+obj/
+publish/
+*.user
+*.suo
+
+# ===== 安装包（走 GitHub Releases，不入仓库） =====
+installer/
+*.exe
+
+# ===== IDE / 编辑器 =====
+.vs/
+.idea/
+.vscode/
+*.csproj.user
+
+# ===== 系统文件 =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ===== 运行时数据 =====
+*.log
+crash.log
